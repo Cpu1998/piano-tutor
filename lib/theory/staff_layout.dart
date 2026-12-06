@@ -56,7 +56,9 @@ class GrandStaffLayout {
             lineSpacing: lineSpacing, topLineY: trebleTop + lineSpacing * 8);
 
   GrandStaffLayout.standard({double lineSpacing = 12.0, double trebleTop = 24.0})
-      : this(trebleGeom: StaffGeometry(lineSpacing: lineSpacing, topLineY: trebleTop));
+      : treble = StaffGeometry(lineSpacing: lineSpacing, topLineY: trebleTop),
+        bass = StaffGeometry(
+            lineSpacing: lineSpacing, topLineY: trebleTop + lineSpacing * 8);
 
   double get totalHeight => bass.bottomLineY + treble.lineSpacing * 2;
 

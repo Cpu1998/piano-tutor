@@ -127,9 +127,9 @@ bool isComfortableOnClef(int diatonic, Clef clef) {
 }
 
 /// 为音符选择更合适的谱号（大谱表用）。
+/// C4（diatonic 28）及以上走高音谱；B3 及以下走低音谱。
 Clef bestClefForDiatonic(int diatonic) =>
-    diatonic >= kTrebleBottomDiatonic - 4 ? Clef.treble : Clef.bass;
-// 中央 C4 (diatonic 28) 及以上走高音谱；B3 以下走低音谱。
+    diatonic >= 28 ? Clef.treble : Clef.bass;
 
 /// 一个音符在指定谱号下需要的加线 staff step 列表（谱表边到音符之间）。
 List<int> ledgerLineSteps(int staffStep) {
