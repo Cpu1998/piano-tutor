@@ -28,7 +28,11 @@ void main() {
 
     test('每小节拍数符合拍号（首小节弱起豁免，三连音±容差）', () {
       for (final song in kSongs) {
-        final int beatsPerBar = int.parse(song.timeSig.split('/').first);
+        final parts = song.timeSig.split('/');
+        final int num = int.parse(parts.first);
+        final int den = int.parse(parts.last);
+        // 拍数以四分音符为单位：3/8 → 1.5 拍
+        final double beatsPerBar = num * 4 / den;
         for (int i = 0; i < song.measures.length; i++) {
           double total = 0;
           for (final n in song.measures[i]) {
@@ -39,8 +43,7 @@ void main() {
           if (total < beatsPerBar * 0.6 &&
               song.measures[i].every((n) => n.beats <= 0.5)) {
             continue;
-          }
-          expect(total, closeTo(beatsPerBar, 0.55),
+          }          expect(total, closeTo(beatsPerBar, 0.55),
               reason: '${song.title} 第${i + 1}小节 = $total 拍');
         }
       }
