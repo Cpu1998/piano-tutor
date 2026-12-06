@@ -14,12 +14,9 @@ class PianoSynth {
   static const int loadMax = 83;
 
   final Map<int, AudioPool> _pools = {};
-  bool _enabled = true;
 
-  bool get enabled => _enabled;
-
-  /// 弹对提示音开关由调用方控制；这里仅提供总开关（资源不可用时降级）
-  set enabled(bool v) => _enabled = v;
+  /// 总开关（资源不可用时降级）
+  bool enabled = true;
 
   Future<AudioPool?> _poolFor(int midi) async {
     if (midi < loadMin || midi > loadMax) return null;
@@ -48,7 +45,7 @@ class PianoSynth {
   }
 
   Future<void> playMidi(int midi) async {
-    if (!_enabled) return;
+    if (!enabled) return;
     final pool = await _poolFor(midi);
     if (pool == null) return;
     try {
@@ -67,3 +64,6 @@ class PianoSynth {
     _pools.clear();
   }
 }
+
+/// 全局共享采样音源
+final PianoSynth gPianoSynth = PianoSynth();

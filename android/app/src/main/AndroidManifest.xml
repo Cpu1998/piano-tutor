@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 麦克风音高检测（跟弹/自由弹奏） -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application
-        android:label="piano_tutor"
+        android:label="钢琴启蒙"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

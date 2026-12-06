@@ -128,7 +128,7 @@ class KeyboardPainter extends CustomPainter {
             fontWeight: emphasized ? FontWeight.bold : FontWeight.w500,
           ),
         );
-        final TextPainter tp = TextPainter(textSpan: span, textDirection: TextDirection.ltr)
+        final TextPainter tp = TextPainter(text: span, textDirection: TextDirection.ltr)
           ..layout();
         tp.paint(canvas, Offset(r.center.dx - tp.width / 2, r.bottom - tp.height - 6));
       }

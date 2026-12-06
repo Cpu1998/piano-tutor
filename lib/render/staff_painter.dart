@@ -71,7 +71,7 @@ class StaffPainter extends CustomPainter {
     final GrandStaffLayout layout = GrandStaffLayout.standard(
         lineSpacing: lineSpacing, trebleTop: lineSpacing * 2.5);
 
-    _drawStaves(canvas, layout);
+    _drawStaves(canvas, layout, size.width);
     double contentLeft = lineSpacing * 1.2;
     for (final Clef clef in clefs) {
       final StaffGeometry g = clef == Clef.treble ? layout.treble : layout.bass;
@@ -123,7 +123,7 @@ class StaffPainter extends CustomPainter {
     return size.height / units;
   }
 
-  void _drawStaves(Canvas canvas, GrandStaffLayout layout) {
+  void _drawStaves(Canvas canvas, GrandStaffLayout layout, double width) {
     final Paint line = Paint()
       ..color = Colors.black87
       ..strokeWidth = 1.0;
@@ -131,7 +131,7 @@ class StaffPainter extends CustomPainter {
       if (!clefs.contains(g == layout.treble ? Clef.treble : Clef.bass)) continue;
       for (int i = 0; i < 5; i++) {
         final double y = g.yOfStep(i * 2);
-        canvas.drawLine(Offset(0, y), Offset(size!.width, y), line);
+        canvas.drawLine(Offset(0, y), Offset(width, y), line);
       }
     }
   }
@@ -364,8 +364,8 @@ class StaffPainter extends CustomPainter {
       text: text,
       style: TextStyle(fontSize: fontSize, color: color, fontWeight: weight),
     );
-    final TextPainter tp = TextPainter(textSpan: span, textDirection: TextDirection.ltr)
-      ..layout();
+        final TextPainter tp = TextPainter(text: span, textDirection: TextDirection.ltr)
+          ..layout();
     final Offset o = center ? Offset(at.dx - tp.width / 2, at.dy - tp.height / 2) : at;
     tp.paint(canvas, o);
   }
